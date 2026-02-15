@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Younus Ali  Finance & Business Analytics student. Experience, projects, and goals." />
+  <title>Younus Ali | Finance & Business Analytics</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1733cc;
+      --card2:#0f173399;
+      --text:#eaf0ff;
+      --muted:#b9c4ff;
+      --line:#223063;
+      --accent:#7aa2ff;
+      --accent2:#8cffd6;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      /* Dark blue / gray base background */
+      background:
+        radial-gradient(900px 520px at 18% 10%, rgba(122,162,255,.16), transparent 58%),
+        radial-gradient(900px 520px at 82% 14%, rgba(185,185,185,.10), transparent 60%),
+        radial-gradient(1100px 700px at 55% 92%, rgba(90,110,140,.10), transparent 62%),
+        var(--bg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height:1.55;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    /* Layout */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,16,32,.55);
+      border-bottom: 1px solid rgba(34,48,99,.55);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(122,162,255,.12);
+    }
+    .nav-links{display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a{
+      font-size:14px;
+      color: rgba(234,240,255,.9);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover{
+      border-color: rgba(122,162,255,.35);
+      background: rgba(15,23,51,.55);
+    }
+    .nav-links a.active{
+      border-color: rgba(122,162,255,.55);
+      background: rgba(15,23,51,.65);
+    }
+
+    /* Hero */
+    .hero{padding: 66px 0 28px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: 22px;
+      align-items: center;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(15,23,51,.82), rgba(15,23,51,.55));
+      border: 1px solid rgba(34,48,99,.65);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-80px -120px auto auto;
+      width: 240px; height:240px;
+      background: radial-gradient(circle at 30% 30%, rgba(122,162,255,.35), transparent 60%);
+      filter: blur(2px);
+      transform: rotate(20deg);
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      color: rgba(185,196,255,.95);
+      font-size: 13px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .kicker .pill{
+      padding: 6px 10px;
+      border: 1px solid rgba(34,48,99,.75);
+      background: rgba(15,23,51,.5);
+      border-radius: 999px;
+    }
+    h1{
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.08;
+      margin: 14px 0 10px;
+      letter-spacing:-.02em;
+    }
+    .subtitle{
+      color: rgba(234,240,255,.85);
+      font-size: 16px;
+      margin: 0 0 18px;
+      max-width: 62ch;
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(34,48,99,.85);
+      background: rgba(15,23,51,.65);
+      color: rgba(234,240,255,.95);
+      font-weight: 600;
+      font-size: 14px;
+      gap:10px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(122,162,255,.55)}
+    .btn.primary{
+      border-color: rgba(122,162,255,.55);
+      background: linear-gradient(135deg, rgba(122,162,255,.22), rgba(140,255,214,.14));
+    }
+    .btn .icon{width:16px; height:16px; display:inline-block}
+
+    .side-card{
+      background: linear-gradient(180deg, rgba(15,23,51,.62), rgba(15,23,51,.42));
+      border: 1px solid rgba(34,48,99,.65);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      text-align:center;
+    }
+    .side-card:before{
+      content:"";
+      position:absolute; inset:auto auto -120px -120px;
+      width: 280px; height:280px;
+      background: radial-gradient(circle at 70% 30%, rgba(140,255,214,.22), transparent 60%);
+      transform: rotate(-20deg);
+    }
+    .headshot{
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: 50% 20%; /* crop higher to focus on face */
+      border: 1px solid rgba(122,162,255,.35);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      position:relative;
+      z-index: 1;
+    }
+    .mini-title{font-weight:800; letter-spacing:-.01em; margin-top:2px; position:relative; z-index:1}
+    .mini-sub{color: rgba(185,196,255,.92); font-size:13px; margin-top:-4px; position:relative; z-index:1}
+    .mini-points{margin: 6px 0 0; padding-left: 18px; color: rgba(234,240,255,.9); font-size:14px; text-align:left; position:relative; z-index:1}
+    .mini-points li{margin: 6px 0}
+
+    /* Sections */
+    section{padding: 34px 0}
+
+    /* Page fade (all tabs/buttons) */
+    #pages{position:relative; min-height: calc(100vh - 68px)}
+
+    /* Keep sections in normal document flow so layouts/scrolling work naturally */
+    section[data-page]{display:none}
+    section[data-page].active{display:block}
+
+    /* Sequential fade: fade out old, swap, then fade in */
+    #pages.fade-out{opacity:0}
+    #pages.fade-in{opacity:1}
+    #pages{opacity:1; transition: opacity .14s ease}
+
+    .no-transitions #pages{transition:none !important}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:18px;
+      margin-bottom: 16px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 24px;
+      letter-spacing:-.01em;
+    }
+    .section-head p{margin:0; color: rgba(185,196,255,.9); max-width: 70ch; font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(15,23,51,.65), rgba(15,23,51,.45));
+      border: 1px solid rgba(34,48,99,.65);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .meta{color: rgba(185,196,255,.92); font-size: 13px; margin-bottom:10px}
+    .card p{margin:0; color: rgba(234,240,255,.9); font-size:14px}
+
+    .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34,48,99,.65);
+      background: rgba(11,16,32,.35);
+      color: rgba(234,240,255,.92);
+    }
+
+    /* Timeline */
+    .timeline{display:grid; gap:12px}
+    .role{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(11,16,32,.35);
+      border: 1px solid rgba(34,48,99,.6);
+    }
+    .role-top{display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; justify-content:space-between}
+    .role-title{font-weight:700; font-size:15px}
+    .role-where{color: rgba(185,196,255,.92); font-size:13px}
+    .role-bullets{margin: 8px 0 0; padding-left: 18px; color: rgba(234,240,255,.9); font-size:14px}
+    .role-bullets li{margin: 6px 0}
+
+    /* Contact */
+    /* Contact page uses standard background (no skyline) */
+    section[data-page="contact"]{
+      background: none;
+    }
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .contact .card{grid-column: auto}
+    .mini{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .mini a{display:block}
+    .copy{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .input{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(34,48,99,.7);
+      background: rgba(11,16,32,.35);
+      color: rgba(234,240,255,.92);
+      outline: none;
+    }
+    .input:focus{border-color: rgba(122,162,255,.65)}
+
+    footer{
+      padding: 26px 0 36px;
+      color: rgba(185,196,255,.8);
+      font-size: 13px;
+      border-top: 1px solid rgba(34,48,99,.55);
+      margin-top: 30px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .card{grid-column: span 12}
+      .contact{grid-template-columns: 1fr}
+    }
+
+    /* Subtle reveal animation */
+    .reveal{opacity:0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease}
+    .reveal.show{opacity:1; transform: translateY(0)}
+
+    /* Skip link */
+    .skip{position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip:focus{left:12px; top:12px; width:auto; height:auto; padding:10px 12px; background:#0f1733; border:1px solid rgba(122,162,255,.55); border-radius:12px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#" data-link="home" aria-label="Go to home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Younus Ali</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#" data-link="home">Home</a>
+        <a href="#" data-link="about">About</a>
+        <a href="#" data-link="experience">Experience</a>
+        <a href="#" data-link="projects">Projects</a>
+        
+        <a href="#" data-link="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="no-transitions">
+    <div id="pages">
+    <!-- HERO -->
+    <section class="hero" data-page="home">
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <div class="kicker">
+            <span class="pill">Finance • Business Analytics</span>
+            <span class="pill">Drexel University</span>
+            <span class="pill">HKUST, Hong Kong</span>
+          </div>
+          <h1>Younus Ali</h1>
+          <p class="subtitle">
+            Transfer Pricing Intern @ <b>Global Tax Management</b> • Former Analyst @ <b>Exelon</b><br/>
+            Finance &amp; Business Analytics @ <b>Drexel</b> (Minors: Economics, Real Estate) • Graduation: <b>December 2026</b>
+          </p>
+
+          <div class="tag-row" style="margin-bottom:16px">
+            <span class="tag">Corporate Finance</span>
+            <span class="tag">Equity Research</span>
+            <span class="tag">Valuation &amp; Modeling</span>
+            <span class="tag">Global Markets</span>
+          </div>
+
+          <p class="subtitle" style="max-width:56ch">
+            I build finance projects that mirror real markets  combining rigorous analysis with clear, decision‑focused storytelling.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#" data-link="experience">
+              <span class="icon" aria-hidden="true">📌</span>
+              <span>See experience</span>
+            </a>
+            <a class="btn" href="#" data-link="contact">
+              <span class="icon" aria-hidden="true">✉️</span>
+              <span>Contact</span>
+            </a>
+            <a class="btn" href="Younus_Ali_Resume.pdf" download>
+              <span class="icon" aria-hidden="true">⬇️</span>
+              <span>Download resume</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="side-card reveal" aria-label="Headshot">
+          <picture>
+            <source srcset="headshot.png" type="image/png" />
+            <source srcset="headshot.jpg" type="image/jpeg" />
+            <source srcset="headshot.jpeg" type="image/jpeg" />
+            <img class="headshot" id="headshotImg" src="headshot.png" alt="Headshot of Younus Ali" />
+          </picture>
+          <div id="headshotNote" style="display:none; font-size:12px; color: rgba(185,196,255,.9); position:relative; z-index:1;">
+            Headshot not found. Put <b>headshot.png</b> (or .jpg) in the same folder as <b>index.html</b>.
+          </div>
+          <div class="mini-title">Finance • Analytics</div>
+          <div class="mini-sub">Philadelphia, PA • Hong Kong</div>
+          <div class="tag-row" style="justify-content:center; margin-top:6px">
+            <span class="tag">Global exposure</span>
+            <span class="tag">Solo traveler</span>
+          </div>
+          <ul class="mini-points">
+            <li>Former Financial Analyst @ Exelon</li>
+            <li>HKUST Exchange, Hong Kong</li>
+            <li>FINRA SIE Certified</li>
+            <li>CFA Level I Candidate</li>
+            <li>National‑level swimmer (India)</li>
+            <li>Student Ambassador • Teaching Assistant • Sports Supervisor @ Drexel</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" data-page="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+            <p>Quick background  where I’m from, what I study, and how I think.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card reveal" style="grid-column: span 7;">
+            <h3>My story</h3>
+            <div class="meta">India to USA • Drexel University • Finance &amp; Business Analytics</div>
+            <p>
+              I grew up in Indore, India, and moved to Philadelphia to study finance at Drexel. That shift from India to the U.S.
+               shaped how I think about markets, opportunity, and scale.
+              <br/><br/>
+              Since then, I’ve worked across corporate finance and equity research, with experience spanning India, Hong Kong, and the U.S. My exchange semester at HKUST gave me exposure to global capital markets and advanced finance coursework,
+              while also sharpening how I analyze businesses across regions.
+              <br/><br/>
+              I’m motivated by work that is analytical, grounded, and outcome‑driven. I enjoy breaking down businesses,
+              valuing them carefully, and communicating insights in a clear, practical way.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Valuation (DCF / Comps)</span>
+              <span class="tag">Equity Research</span>
+              <span class="tag">Data + Dashboards</span>
+              <span class="tag">Markets + Catalysts</span>
+            </div>
+          </div>
+
+          <div class="card reveal" style="grid-column: span 5;">
+            <h3>What I’m known for</h3>
+            <div class="meta">How I show up in teams</div>
+            <p>
+              Calm under pressure, detail-obsessed, and I communicate in a simple way.
+              I’d rather be accurate than loud  but when it’s time to present, I bring structure.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Structured thinking</span>
+              <span class="tag">Fast learner</span>
+              <span class="tag">High ownership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" data-page="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Professional Experience</h2>
+            <p>A few roles that shaped how I work: corporate finance advisory + equity research.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" style="grid-column: span 12;">
+          <div class="timeline">
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Transfer Pricing Analyst Co-op</div>
+                  <div class="role-where">Global Tax Management • Philadelphia • Apr–Sep 2026</div>
+                </div>
+                <div class="role-where">Transfer pricing and international tax</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Prepare transfer pricing documentation for multinational clients, including functional, industry, and economic analyses across multiple jurisdictions.</li>
+                <li>Analyze intercompany transactions using comparable company and transaction methods to support arm’s-length pricing positions.</li>
+                <li>Build and review financial models to calculate profit-level indicators and test pricing outcomes under OECD guidelines.</li>
+                <li>Support senior analysts and managers on client deliverables, benchmarking studies, and audit-ready documentation.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Transfer pricing</span>
+                <span class="tag">Economic analysis</span>
+                <span class="tag">International tax</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Investment Analyst</div>
+                  <div class="role-where">HKUST Student Investment Fund • Hong Kong • Sep–Dec 2025</div>
+                </div>
+                <div class="role-where">Public markets research</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Analyzed 15+ Hong Kong and U.S. equities to support portfolio allocation decisions for a student-managed fund.</li>
+                <li>Built valuation summaries using DCF assumptions and peer multiples across three sectors.</li>
+                <li>Prepared weekly executive briefs highlighting performance drivers, key risks, and near-term catalysts.</li>
+                <li>Delivered post-earnings notes assessing guidance changes, margin trends, and stock price reactions.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Equity research</span>
+                <span class="tag">DCF and multiples</span>
+                <span class="tag">Earnings analysis</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Financial Analyst Co-op</div>
+                  <div class="role-where">Exelon Corporation (PECO) • Philadelphia • Sep 2024–Mar 2025</div>
+                </div>
+                <div class="role-where">Corporate finance and analytics</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Built Power BI dashboards integrating key financial metrics to identify cost inefficiencies and support capital allocation decisions.</li>
+                <li>Automated SQL-based data extraction and reporting using VBA, reducing manual effort by approximately 60 percent.</li>
+                <li>Partnered with senior finance managers to develop cash flow and valuation models for internal investment projects.</li>
+                <li>Reviewed and audited vendor contracts totaling approximately $10M to ensure financial accuracy and compliance.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">FP&amp;A</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">Financial analysis</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Investment Banking and Corporate Finance Intern</div>
+                  <div class="role-where">VSP Consultants Pvt. Ltd. • Indore • May–Jul 2025</div>
+                </div>
+                <div class="role-where">Debt financing and restructuring</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Researched financials and industry trends for 10+ mid-sized clients to support financing and restructuring engagements.</li>
+                <li>Assisted in preparing 5+ pitch decks, financial summaries, and lender materials for bank and NBFC discussions.</li>
+                <li>Supported senior consultants with documentation, proposal tracking, and client deliverables across multiple mandates.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Corporate finance</span>
+                <span class="tag">Credit analysis</span>
+                <span class="tag">Pitch decks</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" data-page="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Projects</h2>
+            <p>Transaction and valuation work built from filings, earnings, and real market data.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" style="grid-column: span 12;">
+          <div class="timeline">
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Independent M&amp;A Valuation</div>
+                  <div class="role-where">IBM acquisition of HashiCorp (HCP) • Dec 2025</div>
+                </div>
+                <div class="role-where">Operating model, DCF, comps</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Built a full operating model from SEC filings to forecast revenue, margins, EBITDA, and free cash flow through 2029.</li>
+                <li>Constructed a DCF using unlevered free cash flow, WACC, and terminal growth to derive implied enterprise value.</li>
+                <li>Built public comps and precedent transactions to benchmark the deal multiple versus SaaS sector norms.</li>
+                <li>Assessed deal premium, strategic rationale, and synergy potential across IBM’s hybrid cloud automation stack.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">M&amp;A modeling</span>
+                <span class="tag">DCF</span>
+                <span class="tag">Comps</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Equity Research Investment Recommendation</div>
+                  <div class="role-where">Celsius Holdings (CELH) • Aug 2025</div>
+                </div>
+                <div class="role-where">Fundamental analysis, valuation</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Modeled CELH financials, capturing 84 percent revenue growth and 109 percent EBITDA growth, and benchmarked valuation comps.</li>
+                <li>Evaluated PepsiCo’s 8.5 percent stake and the $900M Alani Nu acquisition, including synergy and leverage implications.</li>
+                <li>Prepared a buy recommendation and defended key assumptions on valuation, growth drivers, and risk factors.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Equity research</span>
+                <span class="tag">Valuation</span>
+                <span class="tag">Catalysts</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">Market-Model Event Study</div>
+                  <div class="role-where">NVIDIA earnings reaction • Jun–Jul 2025</div>
+                </div>
+                <div class="role-where">R, abnormal returns, CAR</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Engineered a six-quarter earnings event study to measure abnormal returns using a market-model regression framework.</li>
+                <li>Identified a roughly 12 percent day-0 earnings spike and mapped post-earnings drift across the event window.</li>
+                <li>Built an automated R pipeline reusable for earnings, IPOs, M&amp;A announcements, and comps analysis.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Event study</span>
+                <span class="tag">R</span>
+                <span class="tag">Market model</span>
+              </div>
+            </div>
+
+            <div class="role">
+              <div class="role-top">
+                <div>
+                  <div class="role-title">CFO, Venture Financial Model</div>
+                  <div class="role-where">Whoop for Elderly (HKUST &amp; HSBC) • Aug–Dec 2025</div>
+                </div>
+                <div class="role-where">Financial model, go-to-market</div>
+              </div>
+              <ul class="role-bullets">
+                <li>Built a financial model for a senior-wellness venture projecting HKD 30M+ revenue and valuation within three years.</li>
+                <li>Worked with HSBC mentors to design an incentive-linked insurance and data monetization framework targeting 1.7M seniors.</li>
+                <li>Delivered an ROI-based investment case, including pricing, partnerships, and rollout strategy.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Venture finance</span>
+                <span class="tag">Modeling</span>
+                <span class="tag">Strategy</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" data-page="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>If you want to collaborate, talk finance, or discuss opportunities  reach out.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="card reveal">
+            <h3>Direct Message</h3>
+            <div class="meta">Fastest way: email</div>
+
+            <form onsubmit="openEmail(); return false;">
+              <label style="display:block; margin:10px 0 6px; color: rgba(185,196,255,.92); font-size:13px;">Subject</label>
+              <input class="input" id="subject" placeholder="Let’s connect" value="Let’s connect" />
+
+              <label style="display:block; margin:10px 0 6px; color: rgba(185,196,255,.92); font-size:13px;">Message</label>
+              <textarea class="input" id="message" rows="6" placeholder="Write your message here...">Hi Younus,
+
+I came across your profile and wanted to reach out. I’d love to connect and learn more about your experience in finance and analytics.
+
+Best,
+[Your Name]</textarea>
+
+              <div class="copy">
+                <button class="btn primary" type="submit">✉️ Open email draft</button>
+                <button class="btn" type="button" onclick="copyContact(event);">📋 Copy phone</button>
+              </div>
+            </form>
+            
+          </div>
+
+          <div class="card reveal">
+            <h3>Contact</h3>
+            <div class="meta">Direct details</div>
+
+            <div class="mini">
+              <div class="role" style="background: rgba(11,16,32,.35);">
+                <div class="role-title">📧 Email</div>
+                <div class="role-where">younusali20055@gmail.com</div>
+              </div>
+
+              <div class="role" style="background: rgba(11,16,32,.35);">
+                <div class="role-title">🔗 LinkedIn</div>
+                <div class="role-where">
+                  <a href="https://www.linkedin.com/in/younusalii" target="_blank" rel="noopener" style="color: var(--accent); font-weight:600;">
+                    linkedin.com/in/younusalii
+                  </a>
+                </div>
+              </div>
+
+              <div class="role" style="background: rgba(11,16,32,.35);">
+                <div class="role-title">📞 Phone</div>
+                <div class="role-where" id="phone">+1 (215) 909-2212</div>
+              </div>
+
+              <div class="role" style="background: rgba(11,16,32,.35);">
+                <div class="role-title">📅 Schedule a call</div>
+                <div class="role-where">
+                  <a href="https://calendly.com/younusali20055/30min" target="_blank" rel="noopener" style="color: var(--accent); font-weight:600;">
+                    Schedule a 30 min meeting
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tag-row" style="margin-top:12px">
+              
+              <span class="tag">US &amp; Global roles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> Younus Ali • Built with simple HTML/CSS •
+        <span style="color: rgba(185,196,255,.95)">Tip:</span> Host on GitHub Pages in 5 minutes.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ====== Customize these ======
+    const EMAIL_ADDRESS = "younusali20055@gmail.com";
+    const LINKEDIN_URL  = "https://www.linkedin.com";
+    const GITHUB_URL    = "https://github.com/your-handle"; // <-- replace
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const pages = document.querySelectorAll('section[data-page]');
+      const navLinks = document.querySelectorAll('.nav-links a[data-link]');
+      const brand = document.querySelector('.brand[data-link="home"]');
+
+      function setActiveNav(page){
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.link === page));
+      }
+
+      let currentPage = null;
+      let isTransitioning = false;
+      let transitionTimer = null;
+
+      // Tune these
+      const FADE_OUT_MS = 110;
+      const FADE_IN_MS  = 140;
+
+      function setPageA11y(){
+        // Prevent focus/tabbing into hidden pages
+        document.querySelectorAll('section[data-page]').forEach(sec => {
+          const on = sec.classList.contains('active');
+          sec.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+      }
+
+      function showPage(page, instant=false){
+        if(isTransitioning && !instant) return;
+        if(!page) return;
+        if(page === currentPage) return;
+
+        const pagesWrap = document.getElementById('pages');
+        const to = document.querySelector(`section[data-page="${page}"]`);
+        if(!to || !pagesWrap) return;
+
+        const from = currentPage ? document.querySelector(`section[data-page="${currentPage}"]`) : null;
+
+        // Kill any pending transition
+        if(transitionTimer) clearTimeout(transitionTimer);
+
+        // Always jump to top immediately so nothing "slides" mid-transition
+        window.scrollTo({top:0, behavior:'auto'});
+        setActiveNav(page);
+
+        // Make all content appear at once on the target page
+        to.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+
+        const finishSwap = () => {
+          if(from) from.classList.remove('active');
+          to.classList.add('active');
+          currentPage = page;
+          setPageA11y();
+        };
+
+        const endTransition = () => {
+          pagesWrap.classList.remove('fade-out');
+          pagesWrap.classList.add('fade-in');
+          isTransitioning = false;
+        };
+
+        // Instant (first load)
+        if(instant || !from){
+          if(from) from.classList.remove('active');
+          to.classList.add('active');
+          currentPage = page;
+          setPageA11y();
+          isTransitioning = false;
+          pagesWrap.classList.remove('fade-out');
+          pagesWrap.classList.add('fade-in');
+          return;
+        }
+
+        // Sequential fade (no overlap): fade out wrapper, swap, then fade in
+        isTransitioning = true;
+        pagesWrap.classList.remove('fade-in');
+        pagesWrap.classList.add('fade-out');
+
+        transitionTimer = setTimeout(() => {
+          finishSwap();
+          // next paint, fade back in
+          requestAnimationFrame(() => {
+            pagesWrap.classList.remove('fade-out');
+            pagesWrap.classList.add('fade-in');
+            transitionTimer = setTimeout(endTransition, FADE_IN_MS);
+          });
+        }, FADE_OUT_MS);
+      }
+
+      // Nav clicks
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPage(link.dataset.link);
+        });
+      });
+
+      // Brand click = Home
+      if(brand){
+        brand.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPage('home');
+        });
+      }
+
+      // Make CTA buttons behave like nav (they already have data-link)
+      document.querySelectorAll('[data-link]').forEach(el => {
+        if(el.closest('.nav-links')) return; // already handled above
+        if(el.classList.contains('brand')) return; // handled above
+        el.addEventListener('click', (e) => {
+          const page = el.getAttribute('data-link');
+          if(!page) return;
+          e.preventDefault();
+          showPage(page);
+        });
+      });
+
+      // Contact links
+      const linkedinBtn = document.getElementById('linkedinBtn');
+      const githubBtn = document.getElementById('githubBtn');
+      const emailBtn = document.getElementById('emailBtn');
+      if(linkedinBtn){
+        linkedinBtn.href = LINKEDIN_URL;
+        linkedinBtn.target = '_blank';
+        linkedinBtn.rel = 'noopener';
+      }
+      if(githubBtn){
+        githubBtn.href = GITHUB_URL;
+        githubBtn.target = '_blank';
+        githubBtn.rel = 'noopener';
+      }
+      if(emailBtn){
+        emailBtn.href = `mailto:${EMAIL_ADDRESS}`;
+      }
+
+      // Default page
+      showPage('home', true);
+      setPageA11y();
+      // Enable transitions after first paint so initial load doesn't flicker
+      requestAnimationFrame(() => {
+        document.getElementById('top')?.classList.remove('no-transitions');
+      });
+
+      // Reveal on scroll
+      // Keep the subtle animation on initial load only; page switches show content instantly.
+      window.addEventListener("scroll", revealOnScroll, {passive:true});
+      revealOnScroll();
+
+      // Headshot fallback + friendly message if image missing
+      const hs = document.getElementById('headshotImg');
+      const note = document.getElementById('headshotNote');
+      if(hs){
+        hs.addEventListener('error', () => {
+          // Try alternate filenames automatically
+          if(!hs.dataset.triedJpg){
+            hs.dataset.triedJpg = '1';
+            hs.src = 'headshot.jpg';
+            return;
+          }
+          if(!hs.dataset.triedJpeg){
+            hs.dataset.triedJpeg = '1';
+            hs.src = 'headshot.jpeg';
+            return;
+          }
+          // If still failing, show note and swap to a simple fallback
+          if(note) note.style.display = 'block';
+          hs.style.display = 'none';
+        });
+      }
+    });
+
+    function openEmail(){
+      const subject = encodeURIComponent(document.getElementById('subject')?.value || 'Hello');
+      const body = encodeURIComponent(document.getElementById('message')?.value || '');
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+
+    function copyContact(e){
+      const text = document.getElementById('phone')?.textContent?.trim() || '';
+      if(!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const btn = e?.target;
+        if(btn && btn.classList?.contains('btn')){
+          const prev = btn.textContent;
+          btn.textContent = '✅ Copied';
+          setTimeout(() => btn.textContent = prev, 1200);
+        }
+      });
+    }
+
+    function downloadResume(){
+      // Place your resume PDF in the same folder as index.html
+      // and name it exactly as below.
+      window.location.href = 'Younus_Ali_Resume.pdf';
+    }
+
+    function revealOnScroll(){
+      const els = document.querySelectorAll('.reveal');
+      const vh = window.innerHeight;
+      els.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if(r.top < vh - 60) el.classList.add('show');
+      });
+    }
+  </script>
+</body>
+</html>
